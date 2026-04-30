@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小兔鲜儿 - 生鲜购物商城</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-top-left span {
+            margin-right: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .header-top-right a {
+            margin-left: 20px;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .header-top-right a:hover {
+            color: #ff6700;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+        }
+
+        .logo {
+            width: 150px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 50px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ff6700;
+            border-right: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+
+        .search-btn {
+            padding: 12px 30px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-btn:hover {
+            background-color: #ff5500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart {
+            position: relative;
+            margin-left: 30px;
+            cursor: pointer;
+        }
+
+        .cart img {
+            width: 35px;
+            height: 35px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            background-color: #ff6700;
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .nav {
+            background-color: #ff6700;
+            padding: 15px 5%;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-right: 40px;
+        }
+
+        .nav-item a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav-item a:hover {
+            color: #ffe4cc;
+        }
+
+        .banner {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-info {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            color: #fff;
+        }
+
+        .banner-title {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-subtitle {
+            font-size: 18px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .banner-btn {
+            padding: 12px 30px;
+            background-color: #ff6700;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .banner-btn:hover {
+            background-color: #ff5500;
+        }
+
+        .category {
+            display: flex;
+            padding: 30px 5%;
+            background-color: #fff;
+            margin: -50px 5% 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .category-item img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+        }
+
+        .category-item span {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .container {
+            padding: 0 5%;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-top: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .section-title a {
+            font-size: 14px;
+            color: #999;
+            text-decoration: none;
+        }
+
+        .section-title a:hover {
+            color: #ff6700;
+        }
+
+        .goods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .goods-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .goods-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .goods-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .goods-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .goods-info {
+            padding: 15px;
+        }
+
+        .goods-name {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .goods-desc {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .goods-price {
+            font-size: 20px;
+            color: #ff6700;
+            font-weight: bold;
+        }
+
+        .goods-price span {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        .hot-section {
+            background: linear-gradient(135deg, #ff6700 0%, #ff8c00 100%);
+            padding: 30px 5%;
+            margin: 30px 0;
+        }
+
+        .hot-section .section-title h2,
+        .hot-section .section-title a {
+            color: #fff;
+        }
+
+        .hot-section .goods-card {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .footer {
+            background-color: #333;
+            padding: 50px 5%;
+            color: #fff;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: #ff6700;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .footer-contact img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .student-info {
+            background-color: #fff;
+            padding: 15px 5%;
+            text-align: center;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .student-info span {
+            color: #ff6700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="header-top-left">
+                <span>欢迎来到小兔鲜儿</span>
+                <span>|</span>
+                <span>新人专享满99减30</span>
+            </div>
+            <div class="header-top-right">
+                <a href="#">登录</a>
+                <a href="#">注册</a>
+                <a href="#">我的订单</a>
+                <a href="#">帮助中心</a>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="logo">
+                <img src="images/LOGO.PNG" alt="小兔鲜儿">
+            </div>
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索商品">
+                <button class="search-btn">搜索</button>
+            </div>
+            <div class="header-right">
+                <div class="cart">
+                    <img src="images/wechat.png" alt="购物车">
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="#">首页</a></li>
+            <li class="nav-item"><a href="#">新鲜水果</a></li>
+            <li class="nav-item"><a href="#">蔬菜生鲜</a></li>
+            <li class="nav-item"><a href="#">海鲜水产</a></li>
+            <li class="nav-item"><a href="#">肉禽蛋品</a></li>
+            <li class="nav-item"><a href="#">乳品烘焙</a></li>
+            <li class="nav-item"><a href="#">粮油调味</a></li>
+            <li class="nav-item"><a href="#">品牌特惠</a></li>
+        </ul>
+    </nav>
+
+    <div class="banner">
+        <img src="images/banner1.png" alt="首页轮播">
+        <div class="banner-info">
+            <h1 class="banner-title">新鲜直达 品质保障</h1>
+            <p class="banner-subtitle">产地直采 · 全程冷链 · 当日送达</p>
+            <button class="banner-btn">立即选购</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <div class="category-item">
+            <img src="images/fresh1.png" alt="水果">
+            <span>新鲜水果</span>
+        </div>
+        <div class="category-item">
+            <img src="images/fresh2.png" alt="蔬菜">
+            <span>时令蔬菜</span>
+        </div>
+        <div class="category-item">
+            <img src="images/fresh3.png" alt="海鲜">
+            <span>海鲜水产</span>
+        </div>
+        <div class="category-item">
+            <img src="images/fresh4.png" alt="肉类">
+            <span>肉禽蛋品</span>
+        </div>
+        <div class="category-item">
+            <img src="images/home1.png" alt="乳品">
+            <span>乳品烘焙</span>
+        </div>
+        <div class="category-item">
+            <img src="images/home2.png" alt="粮油">
+            <span>粮油调味</span>
+        </div>
+        <div class="category-item">
+            <img src="images/home3.png" alt="零食">
+            <span>休闲零食</span>
+        </div>
+        <div class="category-item">
+            <img src="images/home4.png" alt="饮品">
+            <span>酒水饮料</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>新品上市</h2>
+            <a href="#">查看更多 →</a>
+        </div>
+        <div class="goods-grid">
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/fresh1.png" alt="商品1">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">智利进口车厘子</div>
+                    <div class="goods-desc">JJ级 2斤装 果径30mm+</div>
+                    <div class="goods-price">¥59.9<span>¥89.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/fresh2.png" alt="商品2">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">云南阳光玫瑰葡萄</div>
+                    <div class="goods-desc">无籽香甜 3斤装</div>
+                    <div class="goods-price">¥39.9<span>¥59.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/fresh3.png" alt="商品3">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">海南金煌芒果</div>
+                    <div class="goods-desc">一级果 5斤装</div>
+                    <div class="goods-price">¥29.9<span>¥49.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/fresh4.png" alt="商品4">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">新疆阿克苏苹果</div>
+                    <div class="goods-desc">冰糖心 5斤装</div>
+                    <div class="goods-price">¥35.9<span>¥55.9</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hot-section">
+        <div class="section-title">
+            <h2>限时特惠</h2>
+            <a href="#">查看更多 →</a>
+        </div>
+        <div class="goods-grid">
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/hot1.png" alt="热销1">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">进口三文鱼刺身</div>
+                    <div class="goods-desc">新鲜切片 200g</div>
+                    <div class="goods-price">¥49.9<span>¥79.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/hot2.png" alt="热销2">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">土鸡蛋礼盒</div>
+                    <div class="goods-desc">30枚装 农家散养</div>
+                    <div class="goods-price">¥29.9<span>¥45.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/hot3.png" alt="热销3">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">有机西兰花</div>
+                    <div class="goods-desc">2颗装 新鲜采摘</div>
+                    <div class="goods-price">¥12.9<span>¥19.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/hot4.png" alt="热销4">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">澳洲肥牛卷</div>
+                    <div class="goods-desc">500g 涮火锅必备</div>
+                    <div class="goods-price">¥45.9<span>¥69.9</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>为你推荐</h2>
+            <a href="#">查看更多 →</a>
+        </div>
+        <div class="goods-grid">
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/recommend1.png" alt="推荐1">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">新鲜草莓</div>
+                    <div class="goods-desc">丹东99草莓 2斤装</div>
+                    <div class="goods-price">¥39.9<span>¥59.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/recommend2.png" alt="推荐2">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">鲜活大虾</div>
+                    <div class="goods-desc">厄瓜多尔白虾 1斤装</div>
+                    <div class="goods-price">¥59.9<span>¥89.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/recommend3.png" alt="推荐3">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">有机胡萝卜</div>
+                    <div class="goods-desc">3斤装 新鲜蔬菜</div>
+                    <div class="goods-price">¥9.9<span>¥15.9</span></div>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-image">
+                    <img src="images/recommend4.png" alt="推荐4">
+                </div>
+                <div class="goods-info">
+                    <div class="goods-name">鲜牛奶</div>
+                    <div class="goods-desc">1L装 牧场直供</div>
+                    <div class="goods-price">¥18.9<span>¥25.9</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>帮助中心</h3>
+                <ul>
+                    <li><a href="#">购物指南</a></li>
+                    <li><a href="#">配送说明</a></li>
+                    <li><a href="#">退换货政策</a></li>
+                    <li><a href="#">常见问题</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>服务保障</h3>
+                <ul>
+                    <li><a href="#">正品保障</a></li>
+                    <li><a href="#">7天无理由退换</a></li>
+                    <li><a href="#">全程冷链配送</a></li>
+                    <li><a href="#">品质保证</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <img src="images/qrcode.png" alt="公众号">
+                <p>关注公众号</p>
+                <p>获取更多优惠</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2024 小兔鲜儿 版权所有 | 京ICP备12345678号</p>
+        </div>
+    </footer>
+
+    <div class="student-info">
+        <p>学号：<span>24215220213</span> | 姓名：<span>郑培杰</span></p>
+    </div>
+</body>
+</html>
